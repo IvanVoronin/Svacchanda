@@ -130,7 +130,7 @@ select,input {
 
 .format-controls button {
     color: inherit;
-    /*font-family: Work Sans, sans-serif;*/
+    font-family: Work Sans, sans-serif;
     font-size: 120%;
     opacity: 0.3;
     transition: opacity 0.3s;

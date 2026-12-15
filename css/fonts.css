@@ -1,13 +1,13 @@
 @font-face {
-  font-family: "Baloo2";
+  font-family: "Baloo 2";
   src: 
-    local('Baloo2'), 
+    local('Baloo 2'), 
     url('../fonts/Baloo2-VariableFont_wght.ttf') format('truetype');
   font-weight: 400;
 }
 
 @font-face {
-  font-family: Sanskrit2003;
+  font-family: "Sanskrit 2003";
   src: 
     local('Sanskrit 2003'), 
     url('../fonts/Sanskrit2003.otf') format('opentype');

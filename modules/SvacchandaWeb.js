@@ -24,9 +24,9 @@ const fonts = [
   { value: 'Unifont', label: 'Unifont' },
   { value: 'Chandas', label: 'Chandas' },
   { value: 'Uttara', label: 'Uttara' },
-  { value: 'Sanskrit2003', label: 'Sanskrit 2003'},
+  { value: 'Sanskrit 2003', label: 'Sanskrit 2003'},
   { value: 'Tiro Devanagari Sanskrit', label: 'Tiro Devanagari Sanskrit' },
-  { value: 'Baloo2', label: 'Baloo 2' }
+  { value: 'Baloo 2', label: 'Baloo 2' }
 ]
 
 const keys_rotation_iast = [
@@ -189,7 +189,7 @@ class Okno {
 
         this.container.select('#window-font-family')
             .on('change', (e) => {
-                this.editor.style('font-family', e.target.value)
+                this.editor.style('font-family', `'${e.target.value}'`)
             })
             .selectAll('option')
                 .data(fonts)
