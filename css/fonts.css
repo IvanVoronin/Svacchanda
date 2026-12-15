@@ -1,0 +1,120 @@
+@font-face {
+  font-family: "Baloo 2";
+  src: 
+    local('Baloo2'), 
+    url('../fonts/Baloo2-VariableFont_wght.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: Sanskrit2003;
+  src: 
+    local('Sanskrit 2003'), 
+    url('../fonts/Sanskrit2003.otf') format('opentype');
+}
+
+@font-face {
+    font-family: Unifont;
+    src: 
+      local('Unifont'), 
+      url('../fonts/unifont.otf') format('opentype');
+}
+
+@font-face {
+  font-family: Chandas;
+  src: 
+    local('Chandas'), 
+    url('../fonts/chandas.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Uttara;
+  src: 
+    local('Uttara'), 
+    url('../fonts/uttara.ttf') format('truetype');
+}
+
+/*
+@font-face {
+  font-family: Work Sans;
+  src: 
+    local('Work Sans'), 
+    url('./fonts/WorkSans/WorkSans-VariableFont_wght.ttf') format('truetype');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: Work Sans;
+  font-style: italic;
+  font-weight: 500;
+  src: 
+    local('Work Sans'), 
+    url('./fonts/WorkSans/WorkSans-Italic-VariableFont_wght.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Andika;
+  src: 
+    local('Andika'), 
+    url('./fonts/Andika/Andika-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Andika;
+  src: 
+    local('Andika'), 
+    url('./fonts/Andika/Andika-Bold.ttf') format('truetype');
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: Andika;
+  src: 
+    local('Andika'), 
+    url('./fonts/Andika/Andika-BoldItalic.ttf') format('truetype');
+  font-weight: bold;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: Andika;
+  src: 
+    local('Andika'), 
+    url('./fonts/Andika/Andika-Italic.ttf') format('truetype');
+  font-style: italic;
+}
+
+@font-face {
+  font-family: Gentium Plus;
+  src: 
+    local('Gentium Plus'), 
+    url('./fonts/GentiumPlus/GentiumPlus-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Gentium Plus;
+  font-weight: bold;
+  src: 
+    local('Gentium Plus'), 
+    url('./fonts/GentiumPlus/GentiumPlus-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Gentium Plus;
+  font-style: italic;
+  src: 
+    local('Gentium Plus'), 
+    url('./fonts/GentiumPlus/GentiumPlus-Italic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: Gentium Plus;
+  font-style: italic;
+  font-weight: bold;
+  src: 
+    local('Gentium Plus'), 
+    url('./fonts/GentiumPlus/GentiumPlus-BoldItalic.ttf') format('truetype');
+}
+
+
+*/

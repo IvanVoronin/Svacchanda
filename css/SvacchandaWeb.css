@@ -1,0 +1,209 @@
+html, body, .main-container {
+    height: 100%;
+}
+body {
+    font-family: "Baloo 2", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    anchor-name:--body;
+}
+.main-container {
+    margin:5px;
+    box-sizing: border-box;
+}
+.window {
+    border: 2px solid grey;
+    border-radius:7px;
+    padding: 0;
+    flex: 1;
+    box-sizing: border-box;
+    /*resize: both;
+    overflow:hidden;*/
+    display: flex;
+    flex-direction: column;
+    min-height:0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    position: relative;
+}
+.toolbar {
+    height: 40px;
+    color: #333333cc;
+    background-color: #9b8b7466;
+    display: flex;
+    padding-left: 10px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.toolbar select,option {
+    color: #333333DD;
+    font-family: inherit;
+    font-size: 105%;
+    /*appearance: none;*/
+}
+
+.label {
+    /*height: 100%;*/
+    padding: 3px;
+    opacity: 0.6;
+    box-sizing: border-box;
+    transition: opacity 1s;
+}
+
+.label:hover {
+    opacity: 1;
+}
+
+.editor {
+    font-size: 16px;
+}
+
+.editor.ql-container {
+    min-height:0;
+    flex: 1;
+    overflow: hidden;
+}
+.editor-settings {
+    cursor: default;
+    color:#333333AA;
+    transition: color 0.7s;
+}
+.editor-settings:hover {
+    color:#333333DD;
+}
+
+button {
+    background-color: transparent;
+    outline: none;
+    border: none;
+}
+
+select,input {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid grey;
+    line-height: inherit;
+}
+
+.controls {
+    display: flex;
+    flex-direction: row;
+}
+/*
+.controls button {
+    padding: 0;
+}
+*/
+.modal {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    padding-top: 50px;
+    position: absolute;
+    background-color: rgba(0,0,0,0.4);
+    display:none;
+    box-sizing: border-box;
+}
+
+.modal-content {
+    margin: auto;
+    width:fit-content;
+    border: 2px solid grey;
+    border-radius:7px;
+    padding: 20px;
+    background-color: white;
+}
+
+.window-settings {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px;
+}
+
+.format-controls button {
+    color: inherit;
+    /*font-family: Work Sans, sans-serif;*/
+    font-size: 120%;
+    opacity: 0.3;
+    transition: opacity 0.3s;
+}
+
+
+.ql-bold {
+    font-weight: bolder;
+}
+
+.ql-italic {
+    font-style: italic;
+}
+
+.ql-underline {
+    text-decoration: underline;
+}
+
+.ql-strike {
+    text-decoration:line-through;
+}
+
+button.ql-active {
+    opacity: 1;
+}
+
+.transliteration-controls {
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.transliteration-controls:hover {
+    opacity: 1;
+}
+
+.format-controls, .transliteration-controls {
+    gap: 15px;
+}
+
+.info-icon {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    opacity:0.5;
+    filter:blur(0.5px);
+    transition: filter 0.5s;
+    box-sizing: border-box;
+    padding:0;
+}
+
+.info-icon .label {
+    height:35px;
+    position:relative;
+    left:-50%;
+    box-sizing: border-box;
+    padding:0;
+}
+
+.info-icon:hover {
+    filter: none;
+}
+
+.info {
+    color: #333333cc;
+    max-width: 70%;
+    max-height: 80%;
+    overflow: auto;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.transliteration-window .editor {
+    background: #9b8b7466;
+}
