@@ -14,13 +14,6 @@
 }
 
 @font-face {
-    font-family: Unifont;
-    src: 
-      local('Unifont'), 
-      url('../fonts/unifont.otf') format('opentype');
-}
-
-@font-face {
   font-family: Chandas;
   src: 
     local('Chandas'), 
@@ -35,6 +28,13 @@
 }
 
 /*
+@font-face {
+    font-family: Unifont;
+    src: 
+      local('Unifont'), 
+      url('../fonts/unifont.otf') format('opentype');
+}
+
 @font-face {
   font-family: Work Sans;
   src: 
