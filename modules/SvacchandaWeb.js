@@ -4,15 +4,47 @@ import { schemeList, engine } from './svacchanda-transliterator.js'
 
 const Delta = Quill.import('delta')
 
+function getLocalStorage(key) {
+    const val = localStorage.getItem(key)
+
+    if (val === undefined)
+        return {};
+    else
+        return JSON.parse(val);
+}
+
+function setLocalStorage(key, val = {}) {
+    if (_.isEmpty(val)) {
+        localStorage.removeItem(key)
+    } else {
+        localStorage.setItem(key, JSON.stringify(val))
+    }
+}
+
+
+function mergeLocalStorage(key, val) {
+    const val0 = getLocalStorage(key)
+    const merge = _.merge(val0, val)
+
+    setLocalStorage(key, merge)
+}
+
 const windowConfig = {
     editor: {
         name: 'editor',
         //icon: './svg/editor.svg',
-        defaultText: 'Om̐ namaḥ śivāya'
+        //defaultText: 'Om̐ namaḥ śivāya',
+        text: [{insert: 'Om̐ namaḥ śivāya'}], // It has to be a Delta
+        fontFamily: 'Noto Sans',
+        fontSize: 16
     },
     transliteration: {
         name: 'transliteration',
-        //icon: './svg/transliteration_path.svg'
+        //icon: './svg/transliteration_path.svg',
+        fontFamily: 'Baloo 2',
+        fontSize: 16,
+        inScheme: 'iast',
+        outScheme: 'deva'
     }
 }
 
@@ -92,6 +124,8 @@ class Okno {
         
         this.editor = this.container
             .append('div').classed('editor', true)
+            .style('font-family', `"${config.fontFamily}"`)
+            .style('font-size', `${config.fontSize}px`)
 
         this.initiateToolbar(config)
     }
@@ -171,7 +205,7 @@ class Okno {
         windowSettings
             .append('input').attr('id', 'window-font-size')
             .attr('type', 'number')
-            .attr('value', '16')
+            .attr('value', config.fontSize)
 
         
         // Window settings logic
@@ -186,20 +220,25 @@ class Okno {
                 if (event.target == this.container.select('.window-settings-modal').node())
                     this.container.select('.window-settings-modal').style('display', 'none')
             })
-
+        
         this.container.select('#window-font-family')
             .on('change', (e) => {
-                this.editor.style('font-family', `'${e.target.value}'`)
+                this.editor.style('font-family', `"${e.target.value}"`)
+                mergeLocalStorage(config.name, { fontFamily: e.target.value })
             })
             .selectAll('option')
                 .data(fonts)
                 .enter().append('option')
                     .attr('value', d => d.value)
                     .text(d => d.label)
+                        .filter(`[value="${config.fontFamily}"]`)
+                        .attr('selected', true)
 
         this.container.select('#window-font-size')
             .on('change', (e) => {
                 this.editor.style('font-size', `${e.target.value}px`)
+                mergeLocalStorage(config.name, { fontSize: e.target.value })
+
             })
 
         if (config.name === 'transliteration')
@@ -233,7 +272,7 @@ class Okno {
 
         // Editor
 
-        this.editor.text(config.defaultText)
+        //this.editor.text(config.text)
 
 
         // Input method
@@ -292,6 +331,9 @@ class Okno {
                     keyboard: { bindings: bindings }
                 }
             })
+        
+        console.log(config.text)
+        this.quill.setContents(config.text.ops)
 
     }
 
@@ -309,26 +351,32 @@ class Okno {
             .text('from:')
         
         inInput.append('select').attr('id', 'in-scheme')
-            .on('change', () => engine.update().transliterateDelta())
+            .on('change', () => {
+                engine.update().transliterateDelta()
+                mergeLocalStorage(config.name, { inScheme: e.target.value})
+            })
             .selectAll('option')
             .data(schemeList)
             .enter().append('option')
                 .attr('value', d => d.value)
                 .text(d => d.label)
-                .filter('[value="iast"]')
+                .filter(`[value="${config.inScheme}"]`)
                     .attr('selected', 'selected')
 
         outInput.append('label').attr('for', 'out-scheme')
             .text('to:')
 
         outInput.append('select').attr('id', 'out-scheme')
-            .on('change', () => engine.update().transliterateDelta())
+            .on('change', (e) => {
+                engine.update().transliterateDelta()
+                mergeLocalStorage(config.name, { outScheme: e.target.value})
+            })
             .selectAll('option')
             .data(schemeList)
             .enter().append('option')
                 .attr('value', d => d.value)
                 .text(d => d.label)
-                .filter('[value="deva"]')
+                .filter(`[value="${config.outScheme}"]`)
                     .attr('selected', 'selected')
 
         // Editor
@@ -360,15 +408,36 @@ const split = new HcgSplitPane('#split', {
     sizeUnit: 'pixel'
 })
 
-// Editor
+console.log(
+    _.merge(
+        windowConfig.editor, 
+        getLocalStorage('editor')
+    )
+)
 
-const editor = new Okno('.editor-window', windowConfig.editor)
-const translit = new Okno('.transliteration-window', windowConfig.transliteration)
+// Two main windows
+const editor = new Okno(
+    '.editor-window', 
+    _.merge(
+        windowConfig.editor, 
+        getLocalStorage('editor')
+    )
+)
+const translit = new Okno(
+    '.transliteration-window', 
+    _.merge(
+        windowConfig.transliteration, 
+        getLocalStorage('transliteration')
+    )
+)
 
 // Transliteration mechanism
 engine.initiate(editor.quill, translit.quill).update().transliterateDelta()
 
-editor.quill.on('text-change', () => engine.transliterateDelta())
+editor.quill.on('text-change', () => {
+    engine.transliterateDelta()
+    setLocalStorage('editor', {text: editor.quill.getContents()})
+})
 
 editor.quill.container.addEventListener('compositionupdate', (event) => {
     const delta = editor.quill.getContents()
@@ -442,9 +511,9 @@ d3.select('body')
             
 
 // Debugging
-/*
+
 window.editor = editor
 window.translit = translit
 window.engine = engine
 window.split = split
-*/
+window.getLocalStorage = getLocalStorage
