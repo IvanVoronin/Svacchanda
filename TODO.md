@@ -1,3 +1,5 @@
+- Limit the size of cached text
+- Implement cleaning of cache
 - Accessibility features
 - Find and replace
 - Printing
