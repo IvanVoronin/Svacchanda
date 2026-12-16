@@ -215,13 +215,20 @@ class Okno {
 
         this.toolbar.select('.settings')
             .on('click', () =>
-                this.container.select('.window-settings-modal').style('display', 'block')
+                this.container.select('.window-settings-modal')
+                .style('display', 'block')
+                .transition(1200)
+                .style('opacity', 1)
             )
 
         this.container.select('.window-settings-modal')
             .on('click', (event) => {
                 if (event.target == this.container.select('.window-settings-modal').node())
-                    this.container.select('.window-settings-modal').style('display', 'none')
+                    this.container.select('.window-settings-modal')
+                    .transition(1200)
+                    .style('opacity', 0)
+                    .transition(0)
+                    .style('display', 'none')
             })
         
         this.container.select('#window-font-family')
@@ -459,7 +466,10 @@ d3.select('body')
     .append('button').classed('info-icon', true)
     .append('div').classed('label', true)
     .on('click', () =>
-        d3.select('.info-modal').style('display', 'block')
+        d3.select('.info-modal')
+        .style('display', 'block')
+        .transition(1200)
+        .style('opacity', '1')
     )            
     .html(icons.info)
 
@@ -468,7 +478,11 @@ d3.select('body')
     .classed('modal', true)
     .on('click', (event) => {
         if (event.target == d3.select('.info-modal').node())
-            d3.select('.info-modal').style('display', 'none')
+            d3.select('.info-modal')
+            .transition(1200)
+            .style('opacity', 0)
+            .transition(0)
+            .style('display', 'none')
     })
     .append('div').classed('info', true)
     .classed('modal-content', true)
@@ -517,7 +531,11 @@ d3.select('body')
 // Close all modals on escape
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape')
-        d3.selectAll('.modal').style('display', 'none')
+        d3.selectAll('.modal')
+        .transition(1200)
+        .style('opacity', 0)
+        .transition(0)
+        .style('display', 'none')
 })
 
 // Debugging

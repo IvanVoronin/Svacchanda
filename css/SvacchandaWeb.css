@@ -116,6 +116,7 @@ select:focus,input:focus,button:focus {
     background-color: rgba(0,0,0,0.4);
     display:none;
     box-sizing: border-box;
+    opacity: 0;
 }
 
 .modal-content {

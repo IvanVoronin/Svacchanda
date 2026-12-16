@@ -1,5 +1,4 @@
 - Limit the size of cached text
-- Implement cleaning of cache
 - Accessibility features
 - Find and replace
 - Printing
@@ -10,6 +9,7 @@
 - Version
 - Synchroneous highlighting
 - Open and download files
+- Adaptive layout
 
 - Dictionary
 - Sanskrit Engine
