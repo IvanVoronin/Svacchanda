@@ -93,6 +93,11 @@ select,input {
     line-height: inherit;
 }
 
+select:focus,input:focus,button:focus {
+    outline: 2px solid rgb(229, 151, 0);
+    border-radius: 3px; 
+}
+
 .controls {
     display: flex;
     flex-direction: row;
@@ -207,4 +212,8 @@ h1, h2 {
 
 .transliteration-window .editor {
     background: #9b8b7466;
+}
+
+a:-webkit-any-link {
+    color: #9F5D1A;
 }

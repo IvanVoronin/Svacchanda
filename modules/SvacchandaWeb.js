@@ -34,7 +34,7 @@ const windowConfig = {
         name: 'editor',
         //icon: './svg/editor.svg',
         //defaultText: 'Om̐ namaḥ śivāya',
-        text: [{insert: 'Om̐ namaḥ śivāya'}], // It has to be a Delta
+        text: {ops: [{insert: 'Om̐ namaḥ śivāya'}]}, // It has to be a Delta
         fontFamily: 'Noto Sans',
         fontSize: 16
     },
@@ -147,16 +147,19 @@ class Okno {
         
         controls
             .append('button').classed('settings', true)
+            .attr('aria-label', 'Settings')
             .classed('label', true)
             .html(icons.windowSettings)    
 
         controls
             .append('button').classed('fold', true)
+            .attr('aria-label', 'Fold')
             .classed('label', true)
             .html(icons.fold)
         
         controls
             .append('button').classed('unfold', true)
+            .attr('aria-label', 'Unfold')
             .classed('label', true)
             .html(icons.unfold)
 
@@ -332,7 +335,6 @@ class Okno {
                 }
             })
         
-        console.log(config.text)
         this.quill.setContents(config.text.ops)
 
     }
@@ -408,12 +410,6 @@ const split = new HcgSplitPane('#split', {
     sizeUnit: 'pixel'
 })
 
-console.log(
-    _.merge(
-        windowConfig.editor, 
-        getLocalStorage('editor')
-    )
-)
 
 // Two main windows
 const editor = new Okno(
@@ -498,6 +494,14 @@ d3.select('body')
         </ul>
         </p>
         <p>
+        The current app settings and text are stored 
+        in your browser's local storage for future sessions.
+        <b>However, be advised not to rely exclusively on local storage for storing your work.</b>
+        </p>
+        <p>
+        <a href="#" onclick="localStorage.clear();window.location.reload();">Click here to clear local storage and revert to the default app settings.</a>
+        </p>
+        <p>
         Bug reports are welcome on <a href="https://github.com/IvanVoronin/Svacchanda">the app's GitHub page</a> or in private communication.
         </p>
         <p style='text-align:right;font-style:italic;'>
@@ -508,12 +512,19 @@ d3.select('body')
         </p>
         `
     )
-            
+   
+    
+// Close all modals on escape
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape')
+        d3.selectAll('.modal').style('display', 'none')
+})
 
 // Debugging
-
+/*
 window.editor = editor
 window.translit = translit
 window.engine = engine
 window.split = split
 window.getLocalStorage = getLocalStorage
+*/
