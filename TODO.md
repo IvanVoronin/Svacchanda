@@ -1,0 +1,13 @@
+- Accessibility features
+- Find and replace
+- Printing
+- Other features from MS Notepad
+- Swap transliteration schemes
+- Adjust colors/theme
+- Logo and meta-data
+- Version
+- Synchroneous highlighting
+- Open and download files
+
+- Dictionary
+- Sanskrit Engine
