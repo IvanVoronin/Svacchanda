@@ -492,7 +492,7 @@ d3.select('body')
         <p style="text-align: center; font-style: italic;opacity:0.7;">
         This work is inspired by and dedicated to <a href="https://www.sanskrit-trikashaivism.com/en/english-home/100">Guru Gabriel Pradīpaka</a>
         </p>
-        <h1>Svacchanda Web</h1>
+        <h1>Svacchanda</h1>
         <h2>
         Transliteration of Sanskrit
         </h2>
