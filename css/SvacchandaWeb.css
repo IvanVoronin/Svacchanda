@@ -93,9 +93,10 @@ select,input {
     line-height: inherit;
 }
 
-select:focus,input:focus,button:focus {
-    outline: 2px solid rgb(229, 151, 0);
-    border-radius: 3px; 
+select:focus-visible,input:focus-visible,button:focus-visible {
+    outline: 1px solid #333333AA;
+    border-radius: 2px;
+    background: #FFFFFF;
 }
 
 .controls {
