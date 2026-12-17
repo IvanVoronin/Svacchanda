@@ -293,7 +293,7 @@ class Okno {
                 key: 'Enter', shiftKey: true, collapsed: true,
                 handler: function(range, context) {
                     var prefix = context.prefix.split('')
-                    var offset = context.offset
+                    var offset = range.index
                     var char = ''
 
                     do {
@@ -314,7 +314,7 @@ class Okno {
 
                     const format = this.quill.getFormat(offset - 1)
 
-                    this.quill.deleteText(offset - 1, context.offset - offset + 1)
+                    this.quill.deleteText(offset - 1, range.index - offset + 1)
                     this.quill.insertText(offset - 1, isUpperCase ? subst.toUpperCase() : subst, format)
                 }             
             },
