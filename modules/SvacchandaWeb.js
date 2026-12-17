@@ -58,7 +58,8 @@ const fonts = [
   { value: 'Uttara', label: 'Uttara' },
   { value: 'Sanskrit 2003', label: 'Sanskrit 2003'},
   { value: 'Tiro Devanagari Sanskrit', label: 'Tiro Devanagari Sanskrit' },
-  { value: 'Baloo 2', label: 'Baloo 2' }
+  { value: 'Baloo 2', label: 'Baloo 2' },
+  { value: 'Yatra One', label: 'Yatra One' }
 ]
 
 const keys_rotation_iast = [
