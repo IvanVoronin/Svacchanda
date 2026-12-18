@@ -1,6 +1,32 @@
 /*! Svacchanda -- Web app. License: GPL-3. Ivan Nandī (Voronin), 2026 */
 
-import { schemeList, engine } from './svacchanda-transliterator.js'
+import { schemeList, engine } from './svacchanda-transliterator.js';
+//import { ClassAttributor } from 'https://cdn.jsdelivr.net/npm/parchment@3.0.0/dist/parchment.min.js';
+
+const parchment = Quill.import('parchment')
+const { ClassAttributor,Scope } = parchment
+
+const FoundClass = new ClassAttributor('found', 'found', { scope: Scope.INLINE })
+Quill.register({
+    'formats/found': FoundClass,
+    'attributors/class/found': FoundClass
+}, true)
+
+/*
+const Inline = Quill.import('blots/inline')
+class FoundBlot extends Inline {
+    static blotName = 'found';
+    static tagName = 'SPAN';
+    static className = 'found';
+
+//    static create(value) {
+//        const node = super.create()
+//        node.classList.add('found')
+//        return node
+//    }
+}
+Quill.register(FoundBlot)
+*/
 
 const Delta = Quill.import('delta')
 
@@ -263,6 +289,7 @@ class Okno {
     initiateEditor(config) {
         // Toolbar
 
+        // Formats
         const formatControls = this.toolbar
             .insert('span', '.window-controls').classed('controls', true)
             .classed('format-controls', true)
@@ -281,6 +308,37 @@ class Okno {
         formatControls
             .append('button').classed('ql-strike', true)
                 .text('S')
+
+        // Search
+        this.toolbar
+            .insert('span', '.window-controls').classed('controls', true)
+            .classed('search', true)
+            .append('input')
+            .attr('type', 'text')
+            .on('input', (e) => {
+                // FIXME: test regular expressions
+                // FIXME: reset highlights properly
+                // TODO: scroll from one search result to the next
+                //
+                this.quill.formatText(
+                    0, this.quill.getLength(),
+                    'found', false
+                )
+                if (e.srcElement.value.length === 0)
+                    return;
+
+                var regexp = new RegExp(e.srcElement.value, 'gd')
+                var text = this.quill.getText()
+
+                let m
+                while ((m = regexp.exec(text))) {
+                    console.log(m)
+                    
+                    this.quill.formatText(
+                        m.index, m.indices[0][1] - m.indices[0][0],
+                        'found', true)
+                }
+            })
 
         // Editor
 
@@ -541,10 +599,8 @@ document.addEventListener('keydown', (event) => {
 })
 
 // Debugging
-/*
 window.editor = editor
 window.translit = translit
 window.engine = engine
 window.split = split
 window.getLocalStorage = getLocalStorage
-*/

@@ -219,3 +219,14 @@ h1, h2 {
 a:-webkit-any-link {
     color: #9F5D1A;
 }
+
+.found-true {
+    border: 1px dashed rgba(0, 128, 0, 0);
+    background: rgba(0, 128, 0, 0.299);
+    border-radius: 3px;
+    transition: all 0.5s;
+}
+
+.found-true:hover {
+    border: 1px dashed green;
+}
