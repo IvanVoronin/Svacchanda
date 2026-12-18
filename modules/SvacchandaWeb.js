@@ -319,7 +319,7 @@ class Okno {
                 // FIXME: test regular expressions
                 // FIXME: reset highlights properly
                 // TODO: scroll from one search result to the next
-                //
+                // TODO: input method in the search
                 this.quill.formatText(
                     0, this.quill.getLength(),
                     'found', false
