@@ -1,4 +1,4 @@
-html, body, .main-container {
+html, body {
     height: 100%;
 }
 body {
@@ -13,7 +13,8 @@ body {
     anchor-name:--body;
 }
 .main-container {
-    margin:5px;
+    height: 100%;
+    padding: 5px;
     box-sizing: border-box;
 }
 .window {
@@ -42,6 +43,14 @@ body {
     align-items: center;
 }
 
+.search-toolbar {
+    color: #333333cc;
+    background-color: #9b8b7466;
+    padding: 0 10px;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px;
+}
 
 .toolbar select,option {
     color: #333333DD;
