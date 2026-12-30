@@ -10,6 +10,8 @@
 - Synchroneous highlighting
 - Open and download files
 - Adaptive layout
+- Justification format (left, right, center)
+- Fix overflow due to the margins
 
 - Dictionary
 - Sanskrit Engine
