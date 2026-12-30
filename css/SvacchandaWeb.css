@@ -1,4 +1,4 @@
-html, body, .main-container {
+html, body {
     height: 100%;
 }
 body {
@@ -13,7 +13,8 @@ body {
     anchor-name:--body;
 }
 .main-container {
-    margin:5px;
+    height: 100%;
+    padding: 5px;
     box-sizing: border-box;
 }
 .window {
